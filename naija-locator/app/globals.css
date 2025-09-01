@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens to match dark themed results page design brief */
+  --background: #1f2937; /* Dark background */
+  --foreground: #ffffff; /* Main text color */
+  --card: #374151; /* Card background for sections */
+  --card-foreground: #ffffff; /* Text within cards */
+  --popover: #6b7280; /* Background for tooltips/popovers */
+  --popover-foreground: #ffffff; /* Text color for popovers */
+  --primary: #84cc16; /* Highlight color for buttons and accents */
+  --primary-foreground: #1f2937; /* Text on primary buttons */
+  --secondary: #f1f5f9; /* Fainted text areas */
+  --secondary-foreground: #1f2937; /* Text in fainted areas */
+  --muted: #374151; /* Muted background sections */
+  --muted-foreground: #ffffff; /* Text for muted areas */
+  --accent: #ec4899; /* Optional accent color */
+  --accent-foreground: #ffffff; /* Text on accent elements */
+  --destructive: #be123c; /* Color for error or destructive actions */
+  --destructive-foreground: #ffffff; /* Text on destructive elements */
+  --border: #6b7280; /* Border color for cards and sections */
+  --input: #374151; /* Input fields background */
+  --ring: #84cc16; /* Focus ring color */
+  --chart-1: #15803d;
+  --chart-2: #ec4899;
+  --chart-3: #1f2937;
+  --chart-4: #be123c;
+  --chart-5: #374151;
+  --radius: 0.5rem;
+  --sidebar: #1f2937;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #84cc16;
+  --sidebar-primary-foreground: #1f2937;
+  --sidebar-accent: #ec4899;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #6b7280;
+  --sidebar-ring: #84cc16;
+}
+
+.dark {
+  /* Dark mode tokens remain consistent with the design */
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: #84cc16;
+  --primary-foreground: #0f172a;
+  --secondary: #334155;
+  --secondary-foreground: #f8fafc;
+  --muted: #334155;
+  --muted-foreground: #cbd5e1;
+  --accent: #ec4899;
+  --accent-foreground: #f8fafc;
+  --destructive: #dc2626;
+  --destructive-foreground: #f8fafc;
+  --border: #475569;
+  --input: #334155;
+  --ring: #84cc16;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added animations for bubbles and movable background */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-bubble {
+    animation: bubble 8s ease-in-out infinite;
+  }
+
+  .animate-drift {
+    animation: drift 20s linear infinite;
+  }
+
+  /* Added repeating back-and-forth background animation */
+  .animate-slow-pan {
+    animation: slowPan 30s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes bubble {
+    0%,
+    100% {
+      transform: translateY(0px) scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translateY(-30px) scale(1.1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes drift {
+    0% {
+      transform: translateX(-100px);
+    }
+    100% {
+      transform: translateX(calc(100vw + 100px));
+    }
+  }
+
+  /* New oscillating background animation that moves back and forth */
+  @keyframes slowPan {
+    0% {
+      transform: translateX(0) translateY(0);
+    }
+    25% {
+      transform: translateX(-50px) translateY(-30px);
+    }
+    50% {
+      transform: translateX(-100px) translateY(0);
+    }
+    75% {
+      transform: translateX(-50px) translateY(30px);
+    }
+    100% {
+      transform: translateX(0) translateY(0);
+    }
+  }
+}
